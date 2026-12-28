@@ -13,6 +13,30 @@
 @media(max-width:850px){.nav{display:none}.hero{min-height:650px}.hero-inner{padding:130px 0 55px}.overview,.map-layout,.check-layout{grid-template-columns:1fr;gap:30px}.overview-art{min-height:340px}.day-grid{grid-template-columns:1fr}.food-grid{grid-template-columns:repeat(2,1fr)}.route-strip{grid-template-columns:repeat(5, minmax(110px,1fr));overflow:auto}.section{padding:65px 0}.section-head{display:block}.section-head p{margin-top:12px}.check-list{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.wrap{width:calc(100% - 30px)}.hero{min-height:680px}.hero:before{background:linear-gradient(0deg,#172820e8 0%,#1728206b 65%,#17282040 100%)}.hero-image{object-position:center center}.hero-inner{padding-bottom:42px}.hero p{font-size:.94rem}.hero-meta{gap:7px}.pill{font-size:.7rem;padding:7px 10px}.section{padding:55px 0}.overview-art{min-height:280px}.stats{gap:7px}.stat b{font-size:1.5rem}.day-card{grid-template-columns:112px 1fr;min-height:210px}.day-body{padding:15px 13px}.day-body h3{font-size:1.22rem}.day-body p{font-size:.76rem}.day-photo{min-height:210px}.food-grid{gap:8px}.food-card{padding:14px}.food-card h3{font-size:1.05rem}.food-card p{font-size:.74rem}.transport-table{font-size:.73rem}.transport-table th,.transport-table td{padding:11px 5px}.check-list{grid-template-columns:1fr}#map{height:390px}.footer-inner{display:block}.footer .btn{margin-top:18px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fffdf8f2;backdrop-filter:blur(12px);border-top:1px solid var(--line);justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -8px 20px #0000000b}.mobile-nav a{font-size:.65rem;text-decoration:none;color:var(--jade);display:flex;flex-direction:column;align-items:center;gap:2px}.mobile-nav span{font-size:1rem}.footer{padding-bottom:90px}}
 @media print{.topbar,.hero-actions,.filters,.expand,.mobile-nav,.btn,.check-list input{display:none!important}.hero{min-height:260px;break-after:page}.hero-inner{padding:70px 0 30px}.section{padding:25px 0}.day-card{break-inside:avoid}.day-grid{grid-template-columns:1fr 1fr}.more{display:block!important}body{background:white}.days,.transport{background:white;color:var(--ink)}.transport .muted,.transport-foot{color:var(--muted)}}
+
+/* Ajustes de encaje y desbordamiento en pantallas estrechas */
+html,body{max-width:100%;overflow-x:hidden}
+img{display:block;max-width:100%}
+.hero,.overview-art,.day-card,.day-photo{min-width:0;max-width:100%;overflow:hidden}
+.hero-image{width:100%;height:100%;object-fit:cover}
+.overview-art{width:100%;aspect-ratio:4/3;min-height:0}
+.overview-art img{width:100%;height:100%;object-fit:cover}
+.day-card{min-width:0}
+.day-photo{width:100%;min-width:0}
+.day-photo img{width:100%;height:100%;object-fit:cover}
+#map{width:100%;min-width:0}
+@media(max-width:540px){
+  .overview-art{aspect-ratio:5/4;min-height:0}
+  .day-card{grid-template-columns:minmax(0, 34%) minmax(0, 1fr)}
+  .day-photo{min-height:0;aspect-ratio:3/5}
+  .day-photo img{position:absolute;inset:0}
+  .day-body{min-width:0;overflow-wrap:anywhere}
+  .day-body h3{overflow-wrap:normal}
+  .hero-image{object-fit:cover;object-position:center}
+  .stamp{max-width:calc(100% - 44px)}
+  .route-strip{max-width:100%}
+}
+
 </style></head>
 <body>
 <header class="topbar wrap"><div class="brand">Corea del Sur <span style="color:#d5c7a8">/ 2027</span></div><nav class="nav"><a href="#viaje">El viaje</a><a href="#itinerario">Itinerario</a><a href="#mapa">Mapa</a><a href="#sabores">Gastronomía</a><a href="#preparativos">Preparativos</a></nav><button class="btn ghost" id="shareTop">Compartir ↗</button></header>
