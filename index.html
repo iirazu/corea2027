@@ -37,6 +37,30 @@ img{display:block;max-width:100%}
   .route-strip{max-width:100%}
 }
 
+
+/* Legibilidad de portada y ajuste de la sección resumen en móvil */
+:root{--muted:#505d55}
+.hero p{color:#fff;text-shadow:0 1px 3px #10201870}
+@media(max-width:850px){
+  .overview{align-items:start;gap:26px}
+  .overview>div:first-child{min-width:0}
+  .route-strip{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+  .route-stop{min-width:0;padding:14px 12px 14px 0}
+  .route-stop:not(:last-child):after{right:10px;top:21px}
+  .route-stop b{font-size:1rem}
+  .route-stop small{font-size:.7rem;display:block;overflow-wrap:anywhere}
+  .route-stop:last-child{grid-column:1/-1}
+}
+@media(max-width:540px){
+  .overview{gap:22px}
+  .overview-art{width:100%;aspect-ratio:5/4;min-height:0}
+  .route-strip{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+  .route-stop{padding:13px 10px 13px 0}
+  .route-stop:not(:last-child):after{right:8px;top:19px}
+  .route-stop:last-child{grid-column:1/-1}
+  .hero p{color:#fff;font-size:.98rem}
+}
+
 </style></head>
 <body>
 <header class="topbar wrap"><div class="brand">Corea del Sur <span style="color:#d5c7a8">/ 2027</span></div><nav class="nav"><a href="#viaje">El viaje</a><a href="#itinerario">Itinerario</a><a href="#mapa">Mapa</a><a href="#sabores">Gastronomía</a><a href="#preparativos">Preparativos</a></nav><button class="btn ghost" id="shareTop">Compartir ↗</button></header>
